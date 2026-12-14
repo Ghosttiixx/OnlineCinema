@@ -1,0 +1,56 @@
+@host = https://localhost:7201
+
+### 1. Просмотр доступных тарифов (Free, Standard, Premium)
+GET {{host}}/api/subscriptions/plans
+
+### 2. Регистрация нового пользователя
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@cinema.ua",
+  "password": "Password123"
+}
+
+### 3. Вход (скопируй значение token из ответа ниже!)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@cinema.ua",
+  "password": "Password123"
+}
+
+### 4. Проверка своей подписки (по умолчанию Free)
+GET {{host}}/api/subscriptions/my
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImRlOGNiZmIyLTBhOTctNGI5Ni1hNzQ4LTc5ZTY2ZmMzZmU1ZiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InN0dWRlbnRAY2luZW1hLnVhIiwiZXhwIjoxNzk3MzI2ODIzLCJpc3MiOiJPbmxpbmVDaW5lbWFBUEkiLCJhdWQiOiJPbmxpbmVDaW5lbWFDbGllbnQifQ.PSFm7gO9KNv0wrc0qmam7y1RskS1medb0lH0Hamd8RE
+
+### 5. Попытка открыть Premium-фильм без подписки (должен вернуть 403 Forbidden)
+GET {{host}}/api/movies/3/watch
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImRlOGNiZmIyLTBhOTctNGI5Ni1hNzQ4LTc5ZTY2ZmMzZmU1ZiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InN0dWRlbnRAY2luZW1hLnVhIiwiZXhwIjoxNzk3MzI2ODIzLCJpc3MiOiJPbmxpbmVDaW5lbWFBUEkiLCJhdWQiOiJPbmxpbmVDaW5lbWFDbGllbnQifQ.PSFm7gO9KNv0wrc0qmam7y1RskS1medb0lH0Hamd8RE
+
+### 6. Оформление подписки Standard (PlanId = 2)
+POST {{host}}/api/subscriptions/subscribe
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImRlOGNiZmIyLTBhOTctNGI5Ni1hNzQ4LTc5ZTY2ZmMzZmU1ZiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InN0dWRlbnRAY2luZW1hLnVhIiwiZXhwIjoxNzk3MzI2ODIzLCJpc3MiOiJPbmxpbmVDaW5lbWFBUEkiLCJhdWQiOiJPbmxpbmVDaW5lbWFDbGllbnQifQ.PSFm7gO9KNv0wrc0qmam7y1RskS1medb0lH0Hamd8RE
+Content-Type: application/json
+
+{
+  "planId": 2
+}
+
+### 7. Продление этой же подписки (проверка, что дни суммируются: станет +60 дней)
+POST {{host}}/api/subscriptions/subscribe
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImRlOGNiZmIyLTBhOTctNGI5Ni1hNzQ4LTc5ZTY2ZmMzZmU1ZiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InN0dWRlbnRAY2luZW1hLnVhIiwiZXhwIjoxNzk3MzI2ODIzLCJpc3MiOiJPbmxpbmVDaW5lbWFBUEkiLCJhdWQiOiJPbmxpbmVDaW5lbWFDbGllbnQifQ.PSFm7gO9KNv0wrc0qmam7y1RskS1medb0lH0Hamd8RE
+Content-Type: application/json
+
+{
+  "planId": 2
+}
+
+### 8. Список фильмов с пометками доступности
+GET {{host}}/api/movies
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImRlOGNiZmIyLTBhOTctNGI5Ni1hNzQ4LTc5ZTY2ZmMzZmU1ZiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InN0dWRlbnRAY2luZW1hLnVhIiwiZXhwIjoxNzk3MzI2ODIzLCJpc3MiOiJPbmxpbmVDaW5lbWFBUEkiLCJhdWQiOiJPbmxpbmVDaW5lbWFDbGllbnQifQ.PSFm7gO9KNv0wrc0qmam7y1RskS1medb0lH0Hamd8RE
+
+### 9. Просмотр фильма уровня Standard (вернет 200 OK и ссылку на видео)
+GET {{host}}/api/movies/2/watch
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImRlOGNiZmIyLTBhOTctNGI5Ni1hNzQ4LTc5ZTY2ZmMzZmU1ZiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InN0dWRlbnRAY2luZW1hLnVhIiwiZXhwIjoxNzk3MzI2ODIzLCJpc3MiOiJPbmxpbmVDaW5lbWFBUEkiLCJhdWQiOiJPbmxpbmVDaW5lbWFDbGllbnQifQ.PSFm7gO9KNv0wrc0qmam7y1RskS1medb0lH0Hamd8RE
